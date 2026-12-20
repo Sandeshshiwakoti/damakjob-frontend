@@ -6,15 +6,13 @@ import {
   signInWithPopup,
 } from 'firebase/auth'
 import {
-  FiArrowLeft,
-  FiBriefcase,
   FiEye,
   FiEyeOff,
-  FiMapPin,
   FiUser,
 } from 'react-icons/fi'
 import { auth, provider } from '../firebase'
 import googleIcon from '../assets/google_icon.png'
+import AuthStoryPanel from '../components/AuthStoryPanel'
 
 const EmployerLogin = () => {
   const navigate = useNavigate()
@@ -84,64 +82,31 @@ const EmployerLogin = () => {
 
   return (
     <main className='min-h-[calc(100vh-5rem)] bg-[#faf9ff] px-4 py-10 sm:px-6 lg:px-8'>
-      {/* Holds the side panel and sign-in form in one responsive card. */}
-      <div className='mx-auto grid max-w-6xl overflow-hidden rounded-[2rem] bg-white shadow-2xl shadow-violet-200/50 lg:grid-cols-[0.85fr_1.15fr]'>
-        {/* Introduces the employer portal on larger screens. */}
-        <aside className='relative hidden flex-col justify-between overflow-hidden bg-violet-700 p-10 text-white lg:flex'>
-          <div className='absolute -right-24 -top-20 h-80 w-80 rounded-full border-[40px] border-white/10' />
-          <div className='absolute -bottom-36 -left-28 h-96 w-96 rounded-full bg-violet-600' />
-
-          <div className='relative'>
-            <Link to='/' className='inline-flex items-center gap-2 text-sm font-semibold text-violet-100 hover:text-white'>
-              <FiArrowLeft />
-              Back to home
-            </Link>
-          </div>
-
-          <div className='relative py-12'>
-            <span className='mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 text-2xl'>
-              <FiBriefcase />
-            </span>
-            <p className='text-sm font-bold uppercase tracking-[0.2em] text-violet-200'>For employers</p>
-            <h1 className='mt-4 text-4xl font-extrabold leading-tight'>
-              Welcome back to your next great hire.
-            </h1>
-            <p className='mt-5 max-w-sm leading-7 text-violet-100'>
-              Sign in to manage your search and connect with people ready to make a difference.
-            </p>
-          </div>
-
-          <div className='relative flex items-center gap-3 border-t border-white/20 pt-6 text-sm text-violet-100'>
-            <FiMapPin className='text-lg' />
-            Find the right people for your team.
-          </div>
-        </aside>
+      <div className='mx-auto grid max-w-6xl overflow-hidden rounded-[2rem] bg-white shadow-2xl shadow-teal-100 lg:grid-cols-[0.85fr_1.15fr]'>
+        <AuthStoryPanel
+          audience='employer'
+          title='Welcome back. Let’s find your next great teammate.'
+          description='Continue your search and connect with people whose skills can help your business grow.'
+          footnote='Strong teams help local businesses thrive.'
+        />
 
         <section className='p-6 sm:p-9 lg:p-12'>
-          <div className='mb-8 lg:hidden'>
-            <Link to='/' className='inline-flex items-center gap-2 text-sm font-semibold text-violet-700'>
-              <FiArrowLeft />
-              Back to home
-            </Link>
-          </div>
-
           <div className='mb-8'>
-            <div className='mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-100 text-xl text-violet-700'>
+            <div className='mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-100 text-xl text-teal-700'>
               <FiUser />
             </div>
-            <p className='text-sm font-semibold text-violet-700'>Employer portal</p>
+            <p className='text-sm font-semibold text-teal-700'>Employer portal</p>
             <h2 className='mt-1 text-3xl font-extrabold tracking-tight text-slate-900'>Welcome back</h2>
             <p className='mt-2 text-sm leading-6 text-slate-500'>
               Sign in to continue building your team.
             </p>
           </div>
 
-          {/* Starts Google sign-in. */}
           <button
             type='button'
             onClick={handleGoogleLogin}
             disabled={loading}
-            className='flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 px-4 py-3 font-semibold text-slate-700 transition hover:border-violet-300 hover:bg-violet-50 disabled:cursor-not-allowed disabled:opacity-60'
+            className='flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 px-4 py-3 font-semibold text-slate-700 transition hover:border-teal-300 hover:bg-teal-50 disabled:cursor-not-allowed disabled:opacity-60'
           >
             <img
               src={googleIcon}
@@ -176,7 +141,7 @@ const EmployerLogin = () => {
               <input
                 id='employer-email'
                 autoComplete='email'
-                className='mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-4 focus:ring-violet-100'
+                className='mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-4 focus:ring-teal-100'
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder='you@company.com'
                 required
@@ -189,24 +154,22 @@ const EmployerLogin = () => {
               <label className='block text-sm font-semibold text-slate-700' htmlFor='employer-login-password'>
                 Password
               </label>
-              {/* Anchors the visibility toggle to the password input. */}
               <div className='relative mt-2'>
                 <input
                   id='employer-login-password'
                   autoComplete='current-password'
-                  className='w-full rounded-xl border border-slate-200 bg-white px-4 py-3 pr-12 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-4 focus:ring-violet-100'
+                  className='w-full rounded-xl border border-slate-200 bg-white px-4 py-3 pr-12 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-4 focus:ring-teal-100'
                   onChange={(event) => setPassword(event.target.value)}
                   placeholder='Enter your password'
                   required
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                 />
-                {/* Shows or hides the password without submitting the form. */}
                 <button
                   type='button'
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                   onClick={() => setShowPassword((visible) => !visible)}
-                  className='absolute left-auto right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-lg text-slate-500 transition hover:bg-violet-50 hover:text-violet-700 focus-visible:outline-2 focus-visible:outline-violet-600'
+                  className='absolute left-auto right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-lg text-slate-500 transition hover:bg-teal-50 hover:text-teal-700 focus-visible:outline-2 focus-visible:outline-teal-600'
                 >
                   {showPassword ? <FiEyeOff /> : <FiEye />}
                 </button>
@@ -214,21 +177,19 @@ const EmployerLogin = () => {
             </div>
 
             <div className='flex justify-end'>
-              {/* Sends a password reset email to the entered address. */}
               <button
                 type='button'
                 onClick={handlePasswordReset}
-                className='text-sm font-semibold text-violet-700 hover:text-violet-900'
+                className='text-sm font-semibold text-teal-700 hover:text-teal-900'
               >
                 Forgot password?
               </button>
             </div>
 
-            {/* Submits the employer login form. */}
             <button
               type='submit'
               disabled={loading}
-              className='flex min-h-12 w-full items-center justify-center rounded-xl bg-violet-700 px-5 py-3.5 font-bold text-white shadow-lg shadow-violet-200 transition hover:bg-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700 disabled:cursor-not-allowed disabled:opacity-60'
+              className='flex min-h-12 w-full items-center justify-center rounded-xl bg-teal-700 px-5 py-3.5 font-bold text-white shadow-lg shadow-teal-200 transition hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:cursor-not-allowed disabled:opacity-60'
             >
               {loading ? 'Signing in...' : 'Sign in to your account'}
             </button>
@@ -236,7 +197,7 @@ const EmployerLogin = () => {
 
           <p className='mt-7 text-center text-sm text-slate-500'>
             New to the employer portal?{' '}
-            <Link to='/signup' className='font-bold text-violet-700 hover:text-violet-900'>
+            <Link to='/signup' className='font-bold text-teal-700 hover:text-teal-900'>
               Create an account
             </Link>
           </p>

@@ -2,17 +2,15 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { signInWithPopup } from 'firebase/auth'
 import {
-  FiArrowLeft,
-  FiBriefcase,
   FiEye,
   FiEyeOff,
-  FiMapPin,
   FiUser,
 } from 'react-icons/fi'
 import { auth, provider } from '../firebase'
 import googleIcon from '../assets/google_icon.png'
+import AuthStoryPanel from '../components/AuthStoryPanel'
 
-const inputClassName = 'mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-4 focus:ring-violet-100'
+const inputClassName = 'mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-4 focus:ring-teal-100'
 
 const EmployerSignup = () => {
   const navigate = useNavigate()
@@ -67,50 +65,20 @@ const EmployerSignup = () => {
 
   return (
     <main className='min-h-[calc(100vh-5rem)] bg-[#faf9ff] px-4 py-10 sm:px-6 lg:px-8'>
-      <div className='mx-auto grid max-w-6xl overflow-hidden rounded-[2rem] bg-white shadow-2xl shadow-violet-200/50 lg:grid-cols-[0.85fr_1.15fr]'>
-        <aside className='relative hidden flex-col justify-between overflow-hidden bg-violet-700 p-10 text-white lg:flex'>
-          <div className='absolute -right-24 -top-20 h-80 w-80 rounded-full border-[40px] border-white/10' />
-          <div className='absolute -bottom-36 -left-28 h-96 w-96 rounded-full bg-violet-600' />
-
-          <div className='relative'>
-            <Link to='/' className='inline-flex items-center gap-2 text-sm font-semibold text-violet-100 hover:text-white'>
-              <FiArrowLeft />
-              Back to home
-            </Link>
-          </div>
-
-          <div className='relative py-12'>
-            <span className='mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 text-2xl'>
-              <FiBriefcase />
-            </span>
-            <p className='text-sm font-bold uppercase tracking-[0.2em] text-violet-200'>For employers</p>
-            <h1 className='mt-4 text-4xl font-extrabold leading-tight'>
-              Meet the people who will move your business forward.
-            </h1>
-            <p className='mt-5 max-w-sm leading-7 text-violet-100'>
-              Create an employer account and get ready to connect with your next great hire.
-            </p>
-          </div>
-
-          <div className='relative flex items-center gap-3 border-t border-white/20 pt-6 text-sm text-violet-100'>
-            <FiMapPin className='text-lg' />
-            Find the right people for your team.
-          </div>
-        </aside>
+      <div className='mx-auto grid max-w-6xl overflow-hidden rounded-[2rem] bg-white shadow-2xl shadow-teal-100 lg:grid-cols-[0.85fr_1.15fr]'>
+        <AuthStoryPanel
+          audience='employer'
+          title='Build a team that can move your business forward.'
+          description='Create your employer profile and get ready to meet local people who are eager to contribute.'
+          footnote='Great work starts with the right people.'
+        />
 
         <section className='p-6 sm:p-9 lg:p-10'>
-          <div className='mb-7 lg:hidden'>
-            <Link to='/' className='inline-flex items-center gap-2 text-sm font-semibold text-violet-700'>
-              <FiArrowLeft />
-              Back to home
-            </Link>
-          </div>
-
           <div className='mb-7'>
-            <div className='mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-100 text-xl text-violet-700'>
+            <div className='mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-100 text-xl text-teal-700'>
               <FiUser />
             </div>
-            <p className='text-sm font-semibold text-violet-700'>Create your account</p>
+            <p className='text-sm font-semibold text-teal-700'>Create your account</p>
             <h2 className='mt-1 text-3xl font-extrabold tracking-tight text-slate-900'>Join as an employer</h2>
             <p className='mt-2 text-sm leading-6 text-slate-500'>
               Set up your profile to start finding great talent.
@@ -121,7 +89,7 @@ const EmployerSignup = () => {
             type='button'
             onClick={handleGoogleSignup}
             disabled={googleLoading}
-            className='flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 px-4 py-3 font-semibold text-slate-700 transition hover:border-violet-300 hover:bg-violet-50 disabled:cursor-not-allowed disabled:opacity-60'
+            className='flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 px-4 py-3 font-semibold text-slate-700 transition hover:border-teal-300 hover:bg-teal-50 disabled:cursor-not-allowed disabled:opacity-60'
           >
             <img
               src={googleIcon}
@@ -209,7 +177,7 @@ const EmployerSignup = () => {
                   type='button'
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                   onClick={() => setShowPassword((visible) => !visible)}
-                  className='absolute left-auto right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-lg text-slate-500 transition hover:bg-violet-50 hover:text-violet-700 focus-visible:outline-2 focus-visible:outline-violet-600'
+                  className='absolute left-auto right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-lg text-slate-500 transition hover:bg-teal-50 hover:text-teal-700 focus-visible:outline-2 focus-visible:outline-teal-600'
                 >
                   {showPassword ? <FiEyeOff /> : <FiEye />}
                 </button>
@@ -218,7 +186,7 @@ const EmployerSignup = () => {
 
             <button
               type='submit'
-              className='col-span-full mt-1 flex min-h-12 w-full items-center justify-center rounded-xl bg-violet-700 px-5 py-3.5 font-bold text-white shadow-lg shadow-violet-200 transition hover:bg-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700'
+              className='col-span-full mt-1 flex min-h-12 w-full items-center justify-center rounded-xl bg-teal-700 px-5 py-3.5 font-bold text-white shadow-lg shadow-teal-200 transition hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700'
             >
               Create employer account
             </button>
@@ -226,7 +194,7 @@ const EmployerSignup = () => {
 
           <p className='mt-6 text-center text-sm text-slate-500'>
             Already registered?{' '}
-            <Link to='/login' className='font-bold text-violet-700 hover:text-violet-900'>
+            <Link to='/login' className='font-bold text-teal-700 hover:text-teal-900'>
               Log in
             </Link>
           </p>

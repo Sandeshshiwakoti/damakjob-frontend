@@ -6,15 +6,13 @@ import {
   sendPasswordResetEmail,
 } from 'firebase/auth'
 import {
-  FiArrowLeft,
-  FiBriefcase,
   FiEye,
   FiEyeOff,
-  FiMapPin,
   FiUser,
 } from 'react-icons/fi'
 import { auth, provider } from '../firebase'
 import googleIcon from '../assets/google_icon.png'
+import AuthStoryPanel from '../components/AuthStoryPanel'
 
 const SeekersLogin = () => {
   const navigate = useNavigate()
@@ -85,44 +83,14 @@ const SeekersLogin = () => {
   return (
     <main className='min-h-[calc(100vh-5rem)] bg-[#faf9ff] px-4 py-10 sm:px-6 lg:px-8'>
       <div className='mx-auto grid max-w-6xl overflow-hidden rounded-[2rem] bg-white shadow-2xl shadow-violet-200/50 lg:grid-cols-[0.85fr_1.15fr]'>
-        <aside className='relative hidden flex-col justify-between overflow-hidden bg-violet-700 p-10 text-white lg:flex'>
-          <div className='absolute -right-24 -top-20 h-80 w-80 rounded-full border-[40px] border-white/10' />
-          <div className='absolute -bottom-36 -left-28 h-96 w-96 rounded-full bg-violet-600' />
-
-          <div className='relative'>
-            <Link to='/' className='inline-flex items-center gap-2 text-sm font-semibold text-violet-100 hover:text-white'>
-              <FiArrowLeft />
-              Back to home
-            </Link>
-          </div>
-
-          <div className='relative py-12'>
-            <span className='mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 text-2xl'>
-              <FiBriefcase />
-            </span>
-            <p className='text-sm font-bold uppercase tracking-[0.2em] text-violet-200'>For job seekers</p>
-            <h1 className='mt-4 text-4xl font-extrabold leading-tight'>
-              Welcome back to your next opportunity.
-            </h1>
-            <p className='mt-5 max-w-sm leading-7 text-violet-100'>
-              Sign in to pick up where you left off and keep moving toward work that fits you.
-            </p>
-          </div>
-
-          <div className='relative flex items-center gap-3 border-t border-white/20 pt-6 text-sm text-violet-100'>
-            <FiMapPin className='text-lg' />
-            Your next opportunity could be closer than you think.
-          </div>
-        </aside>
+        <AuthStoryPanel
+          audience='seeker'
+          title='Welcome back. Your next opportunity is waiting.'
+          description='Pick up where you left off and keep moving toward work that fits your skills and goals.'
+          footnote='Your next opportunity could be closer than you think.'
+        />
 
         <section className='p-6 sm:p-9 lg:p-12'>
-          <div className='mb-8 lg:hidden'>
-            <Link to='/' className='inline-flex items-center gap-2 text-sm font-semibold text-violet-700'>
-              <FiArrowLeft />
-              Back to home
-            </Link>
-          </div>
-
           <div className='mb-8'>
             <div className='mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-100 text-xl text-violet-700'>
               <FiUser />

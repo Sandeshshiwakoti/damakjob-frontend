@@ -1,1 +1,370 @@
 @import 'tailwindcss';
+
+body {
+  font-family: 'Mukta', 'Noto Sans Devanagari', sans-serif;
+}
+
+@keyframes contact-walk-loop {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(10px, -3px);
+  }
+}
+
+@keyframes contact-step {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes contact-resume-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes contact-route-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes contact-search-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes contact-recruiter-nod {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(2px) rotate(2deg);
+  }
+}
+
+@keyframes contact-recruiter-review {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes contact-paper-review {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-2deg);
+  }
+}
+
+@keyframes contact-no-reply-shake {
+  0%,
+  82%,
+  100% {
+    transform: translateX(0);
+  }
+  86%,
+  94% {
+    transform: translateX(-3px);
+  }
+  90%,
+  98% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes contact-still-hiring-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes contact-route-stop-pulse {
+  0%,
+  100% {
+    fill: #fff;
+    stroke: #e39886;
+  }
+  50% {
+    fill: #ffe4df;
+    stroke: #d7786a;
+  }
+}
+
+.contact-walker {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: contact-walk-loop 2.6s ease-in-out infinite;
+}
+
+.contact-leg-front,
+.contact-leg-back {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: contact-step 1.3s ease-in-out infinite;
+}
+
+.contact-leg-back {
+  animation-delay: -0.65s;
+}
+
+.contact-resume {
+  transform-box: fill-box;
+  transform-origin: bottom right;
+  animation: contact-resume-sway 1.5s ease-in-out infinite;
+}
+
+.contact-route {
+  animation: contact-route-flow 2.4s linear infinite;
+}
+
+.contact-search-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: contact-search-pulse 1.8s ease-in-out infinite;
+}
+
+.contact-recruiter-head {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: contact-recruiter-nod 2.2s ease-in-out infinite;
+}
+
+.contact-recruiter-arm {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: contact-recruiter-review 2.6s ease-in-out infinite;
+}
+
+.contact-paper-stack {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: contact-paper-review 2.6s ease-in-out infinite;
+}
+
+.contact-no-reply {
+  animation: contact-no-reply-shake 4s ease-in-out infinite;
+}
+
+.contact-still-hiring {
+  animation: contact-still-hiring-float 2.7s ease-in-out infinite;
+}
+
+.contact-route-stop {
+  animation: contact-route-stop-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes auth-story-walk {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(7px, -3px);
+  }
+}
+
+@keyframes auth-story-step {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes auth-story-paper {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(-5deg);
+  }
+}
+
+@keyframes auth-story-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes auth-story-sparkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes auth-story-candidate-arrive {
+  0%,
+  15% {
+    opacity: 0.35;
+    transform: translateX(12px);
+  }
+  55%,
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes auth-story-employer-review {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(2px);
+  }
+}
+
+@keyframes auth-story-team-connect {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes auth-story-check {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.auth-story-seeker {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: auth-story-walk 2.8s ease-in-out infinite;
+}
+
+.auth-story-leg-front,
+.auth-story-leg-back {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: auth-story-step 1.4s ease-in-out infinite;
+}
+
+.auth-story-leg-back {
+  animation-delay: -0.7s;
+}
+
+.auth-story-resume {
+  transform-box: fill-box;
+  transform-origin: bottom right;
+  animation: auth-story-paper 1.6s ease-in-out infinite;
+}
+
+.auth-story-opportunity,
+.auth-story-team-badge {
+  animation: auth-story-float 2.5s ease-in-out infinite;
+}
+
+.auth-story-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: auth-story-sparkle 1.6s ease-in-out infinite;
+}
+
+.auth-story-candidate-one,
+.auth-story-candidate-two {
+  animation: auth-story-candidate-arrive 3.6s ease-in-out infinite;
+}
+
+.auth-story-candidate-two {
+  animation-delay: -1.8s;
+}
+
+.auth-story-employer {
+  animation: auth-story-employer-review 2.4s ease-in-out infinite;
+}
+
+.auth-story-employer-arm {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: auth-story-paper 2s ease-in-out infinite;
+}
+
+.auth-story-team-link {
+  animation: auth-story-team-connect 1.8s linear infinite;
+}
+
+.auth-story-team-check {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: auth-story-check 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-walker,
+  .contact-resume,
+  .contact-route,
+  .contact-search-spark,
+  .contact-leg-front,
+  .contact-leg-back,
+  .contact-recruiter-head,
+  .contact-recruiter-arm,
+  .contact-paper-stack,
+  .contact-no-reply,
+  .contact-still-hiring,
+  .contact-route-stop,
+  .auth-story-seeker,
+  .auth-story-leg-front,
+  .auth-story-leg-back,
+  .auth-story-resume,
+  .auth-story-opportunity,
+  .auth-story-sparkle,
+  .auth-story-candidate-one,
+  .auth-story-candidate-two,
+  .auth-story-employer,
+  .auth-story-employer-arm,
+  .auth-story-team-link,
+  .auth-story-team-check,
+  .auth-story-team-badge {
+    animation: none;
+  }
+}
