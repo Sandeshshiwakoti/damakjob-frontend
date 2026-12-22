@@ -65,7 +65,7 @@ const Navbar = () => {
                     <div className='hidden md:flex items-center gap-2 font-semibold text-[14px]'>
 
                         <NavLink to='/' className={navClass}>Home</NavLink>
-                        <NavLink to='/services' className={navClass}>Services</NavLink>
+                        <NavLink to='/services' className={navClass}>Business Hub</NavLink>
                         <NavLink to='/contact' className={navClass}>Contact Us</NavLink>
                         <NavLink to='/about' className={navClass}>About</NavLink>
 
@@ -189,7 +189,7 @@ const Navbar = () => {
                     <div className='flex flex-col gap-2 font-semibold border-b border-violet-100 pb-5'>
 
                         <NavLink onClick={closeMenu} to='/' className={navClass}>Home</NavLink>
-                        <NavLink onClick={closeMenu} to='/services' className={navClass}>Services</NavLink>
+                        <NavLink onClick={closeMenu} to='/services' className={navClass}>Business Hub</NavLink>
                         <NavLink onClick={closeMenu} to='/contact' className={navClass}>Contact Us</NavLink>
                         <NavLink onClick={closeMenu} to='/about' className={navClass}>About</NavLink>
 

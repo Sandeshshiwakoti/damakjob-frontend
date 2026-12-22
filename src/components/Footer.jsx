@@ -23,7 +23,7 @@ const Footer = () => {
         <nav aria-label='Explore' className='flex flex-col items-start gap-3'>
           <h2 className='mb-1 text-sm font-bold uppercase tracking-wider text-slate-900'>Explore</h2>
           <Link to='/' className='text-sm transition hover:text-violet-700'>Home</Link>
-          <Link to='/services' className='text-sm transition hover:text-violet-700'>Services</Link>
+          <Link to='/services' className='text-sm transition hover:text-violet-700'>Business Hub</Link>
           <Link to='/about' className='text-sm transition hover:text-violet-700'>About us</Link>
           <Link to='/contact' className='text-sm transition hover:text-violet-700'>Contact</Link>
         </nav>
